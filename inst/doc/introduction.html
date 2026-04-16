@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Introduction to statAPA</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Introduction to statAPA</h1>
+
+
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p><strong>statAPA</strong> produces publication-ready statistical
+tables formatted according to the 7th edition of the American
+Psychological Association (APA) style guidelines. All functions return
+an invisible list so results can be stored, piped into
+<code>apa_to_flextable()</code> for Word export, or left to print to the
+console via <code>message()</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(statAPA)</span></code></pre></div>
+<hr />
+</div>
+<div id="descriptive-statistics" class="section level2">
+<h2>1. Descriptive statistics</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">apa_descriptives</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  mtcars,</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">vars  =</span> <span class="fu">c</span>(<span class="st">&quot;mpg&quot;</span>, <span class="st">&quot;wt&quot;</span>, <span class="st">&quot;hp&quot;</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;cyl&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; Descriptive Statistics by cyl</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;  Variable     6: M (SD)      4: M (SD)      8: M (SD)  Total: M (SD)  N</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;       mpg  26.66 (4.51)   19.74 (1.45)   15.10 (2.56)   20.09 (6.03) 32</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;        wt   2.29 (0.57)    3.12 (0.36)    4.00 (0.76)    3.22 (0.98) 32</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;        hp 82.64 (20.93) 122.29 (24.26) 209.21 (50.98) 146.69 (68.56) 32</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; Note. M = Mean; SD = Standard Deviation; N = number of observations.</span></span></code></pre></div>
+<p>The returned list has <code>$descriptives_df</code> (the formatted
+data frame) and <code>$note</code> (the APA table note).</p>
+<hr />
+</div>
+<div id="t-test" class="section level2">
+<h2>2. t-Test</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># Two-sample Welch t-test: mpg by transmission type</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>auto   <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>mpg[mtcars<span class="sc">$</span>am <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>manual <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>mpg[mtcars<span class="sc">$</span>am <span class="sc">==</span> <span class="dv">1</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_t_test</span>(auto, manual, <span class="at">output =</span> <span class="st">&quot;console&quot;</span>)</span></code></pre></div>
+<hr />
+</div>
+<div id="one-way-analysis-of-variance-anova" class="section level2">
+<h2>3. One-way Analysis of Variance (ANOVA)</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>mtcars2       <span class="ot">&lt;-</span> mtcars</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>mtcars2<span class="sc">$</span>cyl   <span class="ot">&lt;-</span> <span class="fu">factor</span>(mtcars2<span class="sc">$</span>cyl)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_anova</span>(<span class="fu">lm</span>(mpg <span class="sc">~</span> cyl, <span class="at">data =</span> mtcars2), <span class="at">es =</span> <span class="st">&quot;partial_eta2&quot;</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; ANOVA Results</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;     Source     SS df     MS     F      p partial_eta2</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;        cyl 824.78  2 412.39 39.70 &lt; .001        0.732</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;  Residuals 301.26 29  10.39  &lt;NA&gt;   &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; SS = Sum of Squares; MS = Mean Square; partial_eta2 = partial eta squared. Type II sums of squares.</span></span></code></pre></div>
+<hr />
+</div>
+<div id="two-way-analysis-of-variance-anova-with-simple-effects" class="section level2">
+<h2>4. Two-Way Analysis of Variance (ANOVA) with simple effects</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>mtcars2<span class="sc">$</span>gear <span class="ot">&lt;-</span> <span class="fu">factor</span>(mtcars2<span class="sc">$</span>gear)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_twoway_anova</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  mpg <span class="sc">~</span> cyl <span class="sc">*</span> gear,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">data    =</span> mtcars2,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">factorA =</span> <span class="st">&quot;cyl&quot;</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">factorB =</span> <span class="st">&quot;gear&quot;</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">simple_effects =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; Two-Way ANOVA Results</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;     Source     SS df     MS     F      p partial_eta2</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;        cyl 349.79  2 174.90 15.60 &lt; .001        0.565</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;       gear   8.25  2   4.13  0.37   .696        0.030</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;   cyl:gear  23.89  3   7.96  0.71   .555        0.082</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;  Residuals 269.12 24  11.21  &lt;NA&gt;   &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; Note. Two-Way Analysis of Variance (ANOVA).  SS = Sum of Squares; MS = Mean Square;  partial_eta2  =  partial eta squared .  Type  II  sums of squares.  Simple effects of cyl within levels of gear computed via emmeans::joint_tests(). </span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; Simple Effects of cyl Within gear</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt;        Source df1 df2     F    p</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt;  cyl | gear=3   2  24  3.08 .065</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt;  cyl | gear=4   1  24 12.24 .002</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt;  cyl | gear=5   2  24  7.46 .003</span></span></code></pre></div>
+<hr />
+</div>
+<div id="analysis-of-covariance-ancova-with-adjusted-means" class="section level2">
+<h2>5. Analysis of Covariance (ANCOVA) with adjusted means</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_ancova</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">formula   =</span> mpg <span class="sc">~</span> cyl <span class="sc">+</span> wt,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">data      =</span> mtcars2,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">covariate =</span> <span class="st">&quot;wt&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">focal     =</span> <span class="st">&quot;cyl&quot;</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">es        =</span> <span class="st">&quot;partial_eta2&quot;</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; ANCOVA Results</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;     Source     SS df     MS     F      p partial_eta2</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;        cyl  95.26  2  47.63  7.29   .003        0.342</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;         wt 118.20  1 118.20 18.08 &lt; .001        0.392</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;  Residuals 183.06 28   6.54  &lt;NA&gt;   &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; Note. Analysis of Covariance (ANCOVA) with covariate(s):  wt .  SS = Sum of Squares; MS = Mean Square;  partial_eta2  =  partial eta squared .  Type  II  sums of squares.  Adjusted means estimated at covariate mean(s) via emmeans. </span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; Covariate-Adjusted Means for cyl</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt;  cyl Adjusted M    SE         95% CI</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt;    4     23.678 1.043 [21.54, 25.81]</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt;    6     19.422 0.969 [17.44, 21.41]</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt;    8     17.607 0.903 [15.76, 19.45]</span></span></code></pre></div>
+<p>The second table shows covariate-adjusted marginal means for each
+level of <code>cyl</code>, evaluated at the mean of <code>wt</code>.</p>
+<hr />
+</div>
+<div id="multivariate-analysis-of-variance-manova" class="section level2">
+<h2>6. Multivariate Analysis of Variance (MANOVA)</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_manova</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">cbind</span>(Sepal.Length, Petal.Length) <span class="sc">~</span> Species,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">data =</span> iris</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; MANOVA Results</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   Effect             Test    Stat approx F num df den df      p  eta2</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;  Species           Pillai  0.9885    71.83      4 294.00 &lt; .001 0.494</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;  Species            Wilks  0.0399   292.56      4 292.00 &lt; .001 0.800</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  Species Hotelling-Lawley 23.3647   846.97      4 290.00 &lt; .001 0.921</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  Species              Roy 23.3342  1715.06      2 147.00 &lt; .001 0.959</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; Note. Pillai = Pillai&#39;s trace; Wilks = Wilks&#39; lambda;  Hotelling-Lawley = Hotelling-Lawley trace; Roy = Roy&#39;s largest root.  approx F = approximate F-statistic; num df = numerator degrees of freedom;  den df = denominator degrees of freedom.  eta2 = eta-squared, approximated from F-ratio and degrees of freedom.  Type II sums of squares.</span></span></code></pre></div>
+<p>All four multivariate test statistics are reported: Pillai’s trace,
+Wilks’ lambda, Hotelling-Lawley trace, and Roy’s largest root.</p>
+<hr />
+</div>
+<div id="post-hoc-pairwise-comparisons" class="section level2">
+<h2>7. Post-hoc pairwise comparisons</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">aov</span>(mpg <span class="sc">~</span> cyl, <span class="at">data =</span> mtcars2)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_posthoc</span>(fit, <span class="at">by =</span> <span class="st">&quot;cyl&quot;</span>, <span class="at">adjust =</span> <span class="st">&quot;tukey&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; Post-hoc Pairwise Comparisons</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;     Contrast Estimate   SE    t      p        95% CI</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;  cyl4 - cyl6     6.92 1.56 4.44 &lt; .001 [3.07, 10.77]</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;  cyl4 - cyl8    11.56 1.30 8.90 &lt; .001 [8.36, 14.77]</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;  cyl6 - cyl8     4.64 1.49 3.11   .011  [0.96, 8.33]</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; Note. Estimates are pairwise differences of marginal means. Contrast method = pairwise; adjusted using tukey; confidence level = 0.95.</span></span></code></pre></div>
+<hr />
+</div>
+<div id="chi-square-test" class="section level2">
+<h2>8. Chi-square test</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Independence test</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>), <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>            <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;Group A&quot;</span>, <span class="st">&quot;Group B&quot;</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>                            <span class="fu">c</span>(<span class="st">&quot;Yes&quot;</span>,    <span class="st">&quot;No&quot;</span>)))</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_chisq</span>(m)</span></code></pre></div>
+<hr />
+</div>
+<div id="proportion-test-with-risk-difference-risk-ratio-and-odds-ratio" class="section level2">
+<h2>9. Proportion test with risk difference, risk ratio, and odds
+ratio</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_prop_test</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">20</span>), <span class="at">n =</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">50</span>), <span class="at">output =</span> <span class="st">&quot;console&quot;</span>)</span></code></pre></div>
+<hr />
+</div>
+<div id="regression-table" class="section level2">
+<h2>10. Regression table</h2>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> <span class="fu">factor</span>(cyl), <span class="at">data =</span> mtcars)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_table</span>(fit)</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; Linear Model Predicting mpg</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt;     Predictor     b   SE     t      p         95% CI</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;   (Intercept) 35.85 2.04 17.56 &lt; .001 [31.66, 40.03]</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;            wt -3.18 0.72 -4.42 &lt; .001 [-4.66, -1.70]</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;            hp -0.02 0.01 -1.93   .064  [-0.05, 0.00]</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt;  factor(cyl)6 -3.36 1.40 -2.40   .024 [-6.24, -0.48]</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt;  factor(cyl)8 -3.19 2.17 -1.47   .154  [-7.64, 1.27]</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; Note. Unstandardized coefficients reported. SE = Standard Error; CI = Confidence Interval. p-values based on t tests. N (Level 1) = 32.</span></span></code></pre></div>
+<hr />
+</div>
+<div id="robust-regression-heteroscedasticity-consistent-standard-errors" class="section level2">
+<h2>11. Robust regression (Heteroscedasticity-Consistent standard
+errors)</h2>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_robust</span>(fit, <span class="at">type =</span> <span class="st">&quot;HC3&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="co">#&gt; Linear Model (HC3 robust SEs)</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;     Predictor     b   SE     t      p         95% CI</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   (Intercept) 35.85 2.71 13.22 &lt; .001 [30.53, 41.16]</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt;            wt -3.18 0.81 -3.93 &lt; .001 [-4.77, -1.60]</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;            hp -0.02 0.01 -1.83   .078  [-0.05, 0.00]</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;  factor(cyl)6 -3.36 1.38 -2.43   .022 [-6.07, -0.65]</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt;  factor(cyl)8 -3.19 2.52 -1.26   .217  [-8.13, 1.76]</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt; Note. Unstandardized coefficients reported. Standard errors are HC3 robust via sandwich/lmtest; 95% CIs use normal approximation.</span></span></code></pre></div>
+<hr />
+</div>
+<div id="heteroscedasticity-diagnostics" class="section level2">
+<h2>12. Heteroscedasticity diagnostics</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_hetero</span>(fit)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="co">#&gt; Heteroscedasticity Diagnostics</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;                         Test Stat df    p</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt;                Breusch-Pagan 6.17  4 .187</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt;  Non-Constant Variance (NCV) 3.37  1 .066</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; Note. Breusch-Pagan uses studentized residuals.</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_homoskedasticity</span>(fit)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; Homoskedasticity Check</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;           Test Stat df    p</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt;  Breusch-Pagan 6.17  4 .187</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; Note. Breusch-Pagan and White tests are sensitive to functional form. Levene/Brown-Forsythe not run (no &#39;group&#39; provided).  At alpha = 0.05, no test detected heteroskedasticity (results are consistent with homoskedastic errors).</span></span></code></pre></div>
+<hr />
+</div>
+<div id="multilevel-model-reporting" class="section level2">
+<h2>13. Multilevel model reporting</h2>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">data</span>(ECLS_demo)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(math <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> schid),        <span class="at">data =</span> ECLS_demo, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(math <span class="sc">~</span> SES <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> schid),      <span class="at">data =</span> ECLS_demo, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(math <span class="sc">~</span> SES <span class="sc">+</span> gender <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> schid), <span class="at">data =</span> ECLS_demo, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">apa_multilevel</span>(</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  m0, m1, m2,</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>  <span class="at">model_names =</span> <span class="fu">c</span>(<span class="st">&quot;Null&quot;</span>, <span class="st">&quot;+ SES&quot;</span>, <span class="st">&quot;+ SES + Gender&quot;</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>)</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a><span class="co">#&gt; Multilevel Model Results: Null - Fixed Effects</span></span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a><span class="co">#&gt;         Term      b   SE      t      p           95% CI</span></span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a><span class="co">#&gt;  (Intercept) 501.27 1.02 491.13 &lt; .001 [499.27, 503.27]</span></span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a><span class="co">#&gt; Null - Random Effects</span></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-18"><a href="#cb14-18" tabindex="-1"></a><span class="co">#&gt;     Group         Var Variance    SD</span></span>
+<span id="cb14-19"><a href="#cb14-19" tabindex="-1"></a><span class="co">#&gt;     schid (Intercept)    18.24  4.27</span></span>
+<span id="cb14-20"><a href="#cb14-20" tabindex="-1"></a><span class="co">#&gt;  Residual        &lt;NA&gt;   103.58 10.18</span></span>
+<span id="cb14-21"><a href="#cb14-21" tabindex="-1"></a><span class="co">#&gt; Multilevel Model Results: + SES - Fixed Effects</span></span>
+<span id="cb14-22"><a href="#cb14-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-23"><a href="#cb14-23" tabindex="-1"></a><span class="co">#&gt;         Term      b   SE      t      p           95% CI</span></span>
+<span id="cb14-24"><a href="#cb14-24" tabindex="-1"></a><span class="co">#&gt;  (Intercept) 501.41 1.02 490.99 &lt; .001 [499.41, 503.41]</span></span>
+<span id="cb14-25"><a href="#cb14-25" tabindex="-1"></a><span class="co">#&gt;          SES   2.73 0.36   7.60 &lt; .001     [2.03, 3.44]</span></span>
+<span id="cb14-26"><a href="#cb14-26" tabindex="-1"></a><span class="co">#&gt; + SES - Random Effects</span></span>
+<span id="cb14-27"><a href="#cb14-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-28"><a href="#cb14-28" tabindex="-1"></a><span class="co">#&gt;     Group         Var Variance   SD</span></span>
+<span id="cb14-29"><a href="#cb14-29" tabindex="-1"></a><span class="co">#&gt;     schid (Intercept)    18.44 4.29</span></span>
+<span id="cb14-30"><a href="#cb14-30" tabindex="-1"></a><span class="co">#&gt;  Residual        &lt;NA&gt;    96.44 9.82</span></span>
+<span id="cb14-31"><a href="#cb14-31" tabindex="-1"></a><span class="co">#&gt; Multilevel Model Results: + SES + Gender - Fixed Effects</span></span>
+<span id="cb14-32"><a href="#cb14-32" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-33"><a href="#cb14-33" tabindex="-1"></a><span class="co">#&gt;         Term      b   SE      t      p           95% CI</span></span>
+<span id="cb14-34"><a href="#cb14-34" tabindex="-1"></a><span class="co">#&gt;  (Intercept) 500.86 1.08 465.32 &lt; .001 [498.75, 502.97]</span></span>
+<span id="cb14-35"><a href="#cb14-35" tabindex="-1"></a><span class="co">#&gt;          SES   2.76 0.36   7.69 &lt; .001     [2.06, 3.47]</span></span>
+<span id="cb14-36"><a href="#cb14-36" tabindex="-1"></a><span class="co">#&gt;   genderMale   1.17 0.70   1.67   .095    [-0.21, 2.55]</span></span>
+<span id="cb14-37"><a href="#cb14-37" tabindex="-1"></a><span class="co">#&gt; + SES + Gender - Random Effects</span></span>
+<span id="cb14-38"><a href="#cb14-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-39"><a href="#cb14-39" tabindex="-1"></a><span class="co">#&gt;     Group         Var Variance   SD</span></span>
+<span id="cb14-40"><a href="#cb14-40" tabindex="-1"></a><span class="co">#&gt;     schid (Intercept)    18.54 4.31</span></span>
+<span id="cb14-41"><a href="#cb14-41" tabindex="-1"></a><span class="co">#&gt;  Residual        &lt;NA&gt;    96.09 9.80</span></span>
+<span id="cb14-42"><a href="#cb14-42" tabindex="-1"></a><span class="co">#&gt; Model Comparison (Likelihood Ratio Tests)</span></span>
+<span id="cb14-43"><a href="#cb14-43" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-44"><a href="#cb14-44" tabindex="-1"></a><span class="co">#&gt;           Model df    AIC    BIC   logLik Chi-sq Chi-sq df      p</span></span>
+<span id="cb14-45"><a href="#cb14-45" tabindex="-1"></a><span class="co">#&gt;            Null NA 6030.3 6044.4 -3012.15   &lt;NA&gt;        NA   &lt;NA&gt;</span></span>
+<span id="cb14-46"><a href="#cb14-46" tabindex="-1"></a><span class="co">#&gt;           + SES  1 5976.6 5995.3 -2984.29  55.72        NA &lt; .001</span></span>
+<span id="cb14-47"><a href="#cb14-47" tabindex="-1"></a><span class="co">#&gt;  + SES + Gender  1 5975.8 5999.2 -2982.90   2.77        NA   .096</span></span>
+<span id="cb14-48"><a href="#cb14-48" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb14-49"><a href="#cb14-49" tabindex="-1"></a><span class="co">#&gt; Note. Multilevel model (lme4).  b = unstandardized fixed-effect coefficient; SE = Standard Error;  CI = Confidence Interval (Wald).  p-values use Satterthwaite degrees of freedom (lmerTest).   ICC = intraclass correlation coefficient.  R2m/R2c via MuMIn::r.squaredGLMM().   R2m = marginal R-squared (fixed effects only);  R2c = conditional R-squared (fixed + random effects).</span></span></code></pre></div>
+<p>The function reports fixed effects, random effects, the intraclass
+correlation coefficient (ICC), marginal and conditional R-squared, and a
+likelihood ratio model-comparison table.</p>
+<hr />
+</div>
+<div id="exporting-to-word" class="section level2">
+<h2>14. Exporting to Word</h2>
+<p>Any result can be passed to <code>apa_to_flextable()</code> and then
+saved:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>ft <span class="ot">&lt;-</span> <span class="fu">apa_to_flextable</span>(res)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>doc <span class="ot">&lt;-</span> officer<span class="sc">::</span><span class="fu">read_docx</span>()</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>doc <span class="ot">&lt;-</span> flextable<span class="sc">::</span><span class="fu">body_add_flextable</span>(doc, ft)</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="fu">print</span>(doc, <span class="at">target =</span> <span class="st">&quot;my_table.docx&quot;</span>)</span></code></pre></div>
+<p>Or use the built-in Word route directly:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">apa_table</span>(fit, <span class="at">output =</span> <span class="st">&quot;word&quot;</span>, <span class="at">file =</span> <span class="st">&quot;regression_table.docx&quot;</span>)</span></code></pre></div>
+<hr />
+</div>
+<div id="apa-figures" class="section level2">
+<h2>15. APA figures</h2>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">apa_plot_descriptives</span>(mtcars2, <span class="at">y =</span> <span class="st">&quot;mpg&quot;</span>, <span class="at">group =</span> <span class="st">&quot;cyl&quot;</span>, <span class="at">show_points =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">apa_plot_anova</span>(<span class="fu">aov</span>(mpg <span class="sc">~</span> cyl, <span class="at">data =</span> mtcars2), <span class="at">by =</span> <span class="st">&quot;cyl&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
